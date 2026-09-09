@@ -51,13 +51,16 @@ Este nodo esta disenado para producir econometria aplicada reproducible con traz
 
 ```text
 .
+|-- bibliography/          # Master Knowledge Vault (RAG Origin)
+|   |-- raw/               # Copias de control de PDFs de bibliografia
+|   |-- references.bib     # Archivo central de referencias bibtex
+|   `-- rag_status.json    # Estado de indexacion del RAG
 |-- docs/
 |   |-- vaults/            # Evidencia reproducible por unidad
-|   `-- bibliography/      # Master Knowledge Vault (RAG Origin)
-|       |-- manuals/       # Guías de operación y boletines técnicos
-|       |-- readings/      # Lecturas críticas y teoría
-|       `-- syllabus/      # Marco institucional
-|   |-- writing/           # Capa de presentacion y reportes Quarto
+|   |-- readings/          # Lecturas criticas y literatura de soporte
+|   |-- syllabus/          # Marco institucional de la materia
+|   |-- management/        # Rubricas e instrucciones del curso
+|   `-- writing/           # Capa de presentacion y reportes Quarto
 |-- src/
 |   |-- core/              # Ingesta, configuracion y utilidades
 |   |-- lib/               # Motor de paneles, catalogo y data doctor
@@ -70,8 +73,9 @@ Este nodo esta disenado para producir econometria aplicada reproducible con traz
 ### 4.2. Capas Documentales
 
 - `docs/vaults/`: Unidades de análisis con `knowledge_map.json` para trazabilidad de fuentes.
-- `docs/bibliography/`: Corazón del RAG; centraliza PDFs y metadatos bibliográficos globales.
-- `writing/`: Redacción académica, plantillas y salidas de reporteo.
+- `bibliography/`: Corazón del RAG; centraliza metadatos bibliográficos globales y control de PDFs.
+- `docs/readings/` y `docs/syllabus/`: Soporte teórico e institucional del nodo.
+- `docs/writing/`: Redacción académica, plantillas y salidas de reporteo.
 
 ## 5. Estrategia de Resiliencia
 

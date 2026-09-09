@@ -4,11 +4,6 @@ subtitle: "Un Análisis de Datos de Panel con Variables de Productividad y Estru
 author: "Erick Condoy"
 date: "2026-06-29"
 format:
-  html:
-    toc: true
-    theme: journal
-    code-fold: true
-    number-sections: true
   pdf:
     toc: true
     number-sections: true
@@ -19,6 +14,11 @@ format:
       - left=30mm
       - bottom=30mm
       - right=30mm
+  html:
+    toc: true
+    theme: journal
+    code-fold: true
+    number-sections: true
 bibliography: references.bib
 link-citations: true
 ---
