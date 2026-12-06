@@ -3,14 +3,18 @@ from typing import Any
 
 
 def build_status(config: Any | None = None, brain: Any | None = None) -> dict[str, Any]:
-    if config is None:
-        from src.core.config import settings as config
+    resolved_config = config
+    if resolved_config is None:
+        from src.core.config import settings
+        resolved_config = settings
+    if resolved_config is None:
+        raise RuntimeError("Configuration settings unavailable")
     if brain is None:
         from src.core.brain import brain as brain
 
     return {
-        "project_root": str(config.root_path),
-        "project_name": config.project_name,
+        "project_root": str(resolved_config.root_path),
+        "project_name": resolved_config.project_name,
         "rag_collection": getattr(brain, "collection", "applied_econometrics"),
         "rag_available": getattr(brain, "memory", None) is not None,
     }

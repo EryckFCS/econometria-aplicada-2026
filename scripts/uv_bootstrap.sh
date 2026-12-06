@@ -19,7 +19,7 @@ echo "Intentando instalar cliente 'uv' (si está disponible vía pip)..."
 
 if command -v uv >/dev/null 2>&1; then
   echo "Ejecutando 'uv' para sincronizar dependencias usando uv.lock..."
-  uv sync --lock uv.lock || echo "uv sync falló: revisa la documentación de uv o ejecuta uv install"
+  uv sync --frozen --no-build || echo "uv sync falló: revisa la documentación de uv o ejecuta uv install"
 else
   echo "Comando 'uv' no encontrado. Usa el fallback con pip:"
   echo "  $PY -m pip install -r requirements.txt"
